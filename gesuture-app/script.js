@@ -9,7 +9,7 @@ const score = document.querySelector("#score");
 const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
-const hands = ["グー", "チョキ", "パー"];
+const hands = ["✊ グー", "✌️ チョキ", "✋ パー"];
 
 let recognizer;
 let stream;
@@ -21,8 +21,6 @@ let wins = 0;
 let losses = 0;
 let draws = 0;
 
-
-
 // 効果音を再生する関数
 function playSound(soundFile) {
   const audio = new Audio(soundFile);
@@ -32,16 +30,15 @@ function playSound(soundFile) {
 // プレイヤーの手の形を更新する関数
 function updatePlayer(gesture) {
   if (gesture === "Closed_Fist") {
-    player = "グー";
+    player = "✊ グー";
   } else if (gesture === "Victory") {
-    player = "チョキ";
+    player = "✌️ チョキ";
   } else if (gesture === "Open_Palm") {
-    player = "パー";
+    player = "✋ パー";
   } else {
     player = "";
   }
-  document.querySelector("#playerHand").textContent =
-    player || "未認識";
+  document.querySelector("#playerHand").textContent = player || "未認識";
 }
 
 // コンピュータの手の形をランダムに取得する関数
@@ -54,14 +51,19 @@ function getComputerHand() {
 // 勝敗を判定する関数
 function judge(player, computer) {
   if (player === computer) {
+    document.body.style.backgroundColor = "#FFF3CD"; // 背景色の変更
     return "あいこ";
   } else if (
-    (player === "グー" && computer === "チョキ") ||
-    (player === "チョキ" && computer === "パー") ||
-    (player === "パー" && computer === "グー")
+    (player === "✊ グー" && computer === "✌️ チョキ") ||
+    (player === "✌️ チョキ" && computer === "✋ パー") ||
+    (player === "✋ パー" && computer === "✊ グー")
   ) {
+    document.body.style.color = "green"; // 文字色の変更
+    document.body.style.backgroundColor = "#F1F8E9 "; // 背景色の変更
     return "勝ち";
   } else {
+    document.body.style.color = "red"; // 文字色の変更
+    document.body.style.backgroundColor = "#F8D7DA"; // 背景色の変更
     return "負け";
   }
 }
@@ -78,11 +80,9 @@ function playGame() {
   // 勝敗を判定する
   const outcome = judge(player, computer);
   // コンピューターの手を表示する
-  document.querySelector("#computerHand").textContent =
-    computer;
+  document.querySelector("#computerHand").textContent = computer;
   // 勝敗を表示する
-  document.querySelector("#battleResult").textContent =
-    outcome;
+  document.querySelector("#battleResult").textContent = outcome;
   // スコアを更新する
   updateScore(outcome);
 }
@@ -101,16 +101,15 @@ function updateScore(outcome) {
     draws++;
   }
   showScore();
+  saveScore();
 }
 
 // スコアを表示する関数
 function showScore() {
-  document.querySelector("#winCount").textContent =
-    wins;
-  document.querySelector("#loseCount").textContent =
-    losses;
-  document.querySelector("#drawCount").textContent =
-    draws;
+  document.querySelector("#winCount").textContent = wins;
+  document.querySelector("#loseCount").textContent = losses;
+  document.querySelector("#drawCount").textContent = draws;
+  document.querySelector("#winRate").textContent = getWinRate();
 }
 
 // 「スコアをリセット」ボタンがクリックされたときにスコアをリセットする
@@ -119,13 +118,12 @@ document.querySelector("#resetScore")
     wins = 0;
     losses = 0;
     draws = 0;
+    getWinRate();
+    saveScore();
     showScore();
-    document.querySelector("#computerHand").textContent =
-      "未選択";
-    document.querySelector("#battleResult").textContent =
-      "対戦待ち";
-  }
-);
+    document.querySelector("#computerHand").textContent = "未選択";
+    document.querySelector("#battleResult").textContent = "対戦待ち";
+  });
 
 // テスト用のボタンがクリックされたときにプレイヤーの手を更新する
 document.querySelector("#testRock")
@@ -144,6 +142,42 @@ document.querySelector("#testPaper")
     updatePlayer("Open_Palm");
   });
 
+// 勝率を計算する関数
+function getWinRate() {
+  const total = wins + losses;
+  if (total === 0) {
+    return 0;
+  }
+  return Math.round(wins / total * 100);
+}
+
+// スコアを保存する関数
+function saveScore() {
+  const scores = {
+    wins: wins,
+    losses: losses,
+    draws: draws
+  };
+  localStorage.setItem(
+    "jankenScores",
+    JSON.stringify(scores)
+  );
+}
+
+// ページを開いたときにloadScore()を実行する
+window.addEventListener("load", loadScore);
+
+// スコアを読み込む関数
+function loadScore() {
+  const data =
+    localStorage.getItem("jankenScores");
+  if (data === null) return;
+  const scores = JSON.parse(data);
+  wins = scores.wins;
+  losses = scores.losses;
+  draws = scores.draws;
+  showScore();
+}
 
 
 
@@ -223,42 +257,42 @@ function detectGesture() {
       // 認識結果を表示
       if (gesture === "Closed_Fist") {
         result.textContent = "✊ グー";
-        document.body.style.backgroundColor = "#FF6B6B"; // 背景色の変更
-        document.body.style.color = "#FFFFFF"; // 文字色の変更
+        // document.body.style.backgroundColor = "#FF6B6B"; // 背景色の変更
+        // document.body.style.color = "#FFFFFF"; // 文字色の変更
         // video.src = "img/janken_gu.png"; // 画像を切り替える
         // playSound("sounds/kei_2020_グー！.mp3"); // 効果音を鳴らす
       } else if (gesture === "Victory") {
         result.textContent = "✌️ チョキ";
-        document.body.style.backgroundColor = "#4D96FF"; // 背景色の変更
-        document.body.style.color = "#FFFFFF"; // 文字色の変更
+        // document.body.style.backgroundColor = "#4D96FF"; // 背景色の変更
+        // document.body.style.color = "#FFFFFF"; // 文字色の変更
         // video.src = "img/janken_choki.png"; // 画像を切り替える
         // playSound("sounds/kei_2020_チョキ！.mp3"); // 効果音を鳴らす
       } else if (gesture === "Open_Palm") {
         result.textContent = "✋ パー";
-        document.body.style.backgroundColor = "#6BCB77"; // 背景色の変更
-        document.body.style.color = "#1B4332"; // 文字色の変更
+        // document.body.style.backgroundColor = "#6BCB77"; // 背景色の変更
+        // document.body.style.color = "#1B4332"; // 文字色の変更
         // video.src = "img/janken_pa.png"; // 画像を切り替える
         // playSound("sounds/kei_2020_パー！.mp3"); // 効果音を鳴らす
       } else if (gesture === "Thumb_Up") {
         result.textContent = "👍 いいね";
-        document.body.style.backgroundColor = "#FFD93D"; // 背景色の変更
-        document.body.style.color = "#333333"; // 文字色の変更
+        // document.body.style.backgroundColor = "#FFD93D"; // 背景色の変更
+        // document.body.style.color = "#333333"; // 文字色の変更
       } else if (gesture === "Thumb_Down") {
         result.textContent = "👎 よくない";
-        document.body.style.backgroundColor = "#845EC2"; // 背景色の変更
-        document.body.style.color = "#FFFFFF"; // 文字色の変更
+        // document.body.style.backgroundColor = "#845EC2"; // 背景色の変更
+        // document.body.style.color = "#FFFFFF"; // 文字色の変更
       } else if (gesture === "Pointing_Up") {
         result.textContent = "☝️ 人差し指";
-        document.body.style.backgroundColor = "#FF9F43"; // 背景色の変更
-        document.body.style.color = "#333333"; // 文字色の変更
+        // document.body.style.backgroundColor = "#FF9F43"; // 背景色の変更
+        // document.body.style.color = "#333333"; // 文字色の変更
       } else if (gesture === "ILoveYou") {
         result.textContent = "🤟 I LOVE YOU";
-        document.body.style.backgroundColor = "#FF6FAE"; // 背景色の変更
-        document.body.style.color = "#FFFFFF"; // 文字色の変更
+        // document.body.style.backgroundColor = "#FF6FAE"; // 背景色の変更
+        // document.body.style.color = "#FFFFFF"; // 文字色の変更
       } else {
         result.textContent = gesture;
-        document.body.style.backgroundColor = ""; // 背景色のリセット
-        document.body.style.color = ""; // 文字色のリセット
+        // document.body.style.backgroundColor = ""; // 背景色のリセット
+        // document.body.style.color = ""; // 文字色のリセット
       }
 
       score.textContent =
