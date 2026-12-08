@@ -23,10 +23,10 @@
 // Runner.run(Runner.create(), engine);
 
 // Matter.jsを使ったボール落下ゲーム2⃣
-const { Engine, Render, Runner, Bodies, Composite, Events } = Matter;
-const engine = Engine.create();
-const render = Render.create({
-  element: document.querySelector('#stage'),
+const { Engine, Render, Runner, Bodies, Composite, Events } = Matter; // Matter.jsのモジュールを読み込む
+const engine = Engine.create(); // エンジンを作成
+const render = Render.create({ // レンダラーを作成
+  element: document.querySelector('#stage'), // 描画先のDOM要素を指定
   engine,
   options: {
     width: 600,
@@ -69,7 +69,9 @@ drop.addEventListener('click', () => {
   // 入力値を数値に変換してボールのx座標に設定
   const x = Number(position.value);
   ball = Bodies.circle(x, 35, 12, {
+    // ボールの跳ね返りと摩擦を設定
     restitution: 0.65,
+    // 摩擦を設定
     friction: 0.02,
     render: { fillStyle: '#ffd166' }
   });
