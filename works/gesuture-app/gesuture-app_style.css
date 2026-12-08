@@ -1,0 +1,338 @@
+
+/* =================================
+   全体
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  text-align: center;
+  background-color: #eaf1f8;
+  margin: 0;
+  padding: 20px 12px;
+  color: #263238;
+}
+
+h1 {
+  color: #1565c0;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* アプリ全体 */
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* =================================
+   カメラエリア
+================================= */
+
+.camera-section {
+  background-color: white;
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.camera-section h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+video {
+  width: 100%;
+  max-width: 350px;
+  background-color: #222;
+  border-radius: 12px;
+  transform: scaleX(-1);
+}
+
+#result {
+  font-size: 30px;
+  color: #1565c0;
+  margin: 12px 0;
+}
+
+#score {
+  font-size: 14px;
+  color: #607d8b;
+}
+
+#status {
+  font-size: 13px;
+  color: #78909c;
+}
+
+/* =================================
+   ボタン共通
+================================= */
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* カメラ操作 */
+
+.camera-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#start {
+  background-color: #1976d2;
+  color: white;
+}
+
+#stop {
+  background-color: #455a64;
+  color: white;
+}
+
+/* =================================
+   じゃんけんゲーム
+================================= */
+
+#game {
+  background-color: white;
+  padding: 18px 14px;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+#game > h2:first-child {
+  font-size: 21px;
+  color: #1565c0;
+  margin-top: 0;
+}
+
+/* PLAYER・COMPUTER */
+
+.battle {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.hand-card {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 5px;
+  border-radius: 12px;
+}
+
+.hand-card h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.hand-card p {
+  font-size: 32px;
+  margin: 8px 0;
+  min-height: 40px;
+}
+
+.player-card {
+  background-color: #e8f5e9;
+}
+
+.player-card h3 {
+  color: #2e7d32;
+}
+
+.computer-card {
+  background-color: #e3f2fd;
+}
+
+.computer-card h3 {
+  color: #1565c0;
+}
+
+/* 勝敗結果 */
+
+#battleResult {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 10px;
+  padding: 12px 5px;
+  font-size: 20px;
+  margin: 16px 0;
+}
+
+/* 対戦ボタン */
+
+#battleButton {
+  width: 100%;
+  background-color: #1976d2;
+  color: white;
+  font-size: 18px;
+  padding: 15px;
+}
+
+/* =================================
+   対戦成績
+================================= */
+
+.scores {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.score-card {
+  flex: 1;
+  padding: 12px 5px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.score-card span {
+  font-size: 13px;
+}
+
+.score-card strong {
+  font-size: 25px;
+}
+
+.win {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.lose {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.draw {
+  background-color: #fff8e1;
+  color: #f9a825;
+}
+
+/* 勝率 */
+
+.win-rate {
+  font-size: 15px;
+  color: #455a64;
+  margin: 14px 0;
+}
+
+.win-rate strong {
+  font-size: 20px;
+  color: #1565c0;
+}
+
+/* リセット */
+
+#resetScore {
+  width: 100%;
+  background-color: #eceff1;
+  color: #455a64;
+}
+
+/* =================================
+   PC用テストモード
+================================= */
+
+#testMode {
+  background-color: white;
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+#testMode h3 {
+  font-size: 16px;
+}
+
+#testRock {
+  background-color: #78909c;
+  color: white;
+}
+
+#testScissors {
+  background-color: #78909c;
+  color: white;
+}
+
+#testPaper {
+  background-color: #78909c;
+  color: white;
+}
+
+/* =================================
+   アニメーション
+================================= */
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =================================
+   スマートフォン対応
+================================= */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 12px 8px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .camera-section,
+  #game {
+    padding: 14px 10px;
+  }
+
+  #result {
+    font-size: 26px;
+  }
+
+  .hand-card p {
+    font-size: 28px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+
+}

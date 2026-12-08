@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIジェスチャー認識</title>
+  <link rel="stylesheet" href="gesuture-app_style.css">
+</head>
+<body>
+
+  <h1>AIじゃんけん</h1>
+
+  <main class="app-container">
+
+    <!-- じゃんけんゲーム -->
+    <section id="game">
+
+      <div class="battle">
+
+        // プレイヤーの手とコンピューターの手を表示するカード
+        <div class="hand-card player-card">
+          <h3>PLAYER</h3>
+          <video id="playerCamera" autoplay playsinline muted></video>
+          <p id="playerHand">未認識</p>
+          <p id="status">カメラ停止中</p>
+        </div>
+
+        <div class="hand-card computer-card">
+          <h3>COMPUTER</h3>
+          <p id="computerHand">未選択</p>
+        </div>
+
+      </div>
+
+      <h2 id="battleResult">対戦待ち</h2>
+
+      <button id="battleButton">じゃんけんポン！</button>
+
+      <!-- 対戦成績 -->
+      <div class="scores">
+
+        <div class="score-card win">
+          <span>勝ち</span>
+          <strong id="winCount">0</strong>
+        </div>
+
+        <div class="score-card lose">
+          <span>負け</span>
+          <strong id="loseCount">0</strong>
+        </div>
+
+        <div class="score-card draw">
+          <span>あいこ</span>
+          <strong id="drawCount">0</strong>
+        </div>
+
+      </div>
+
+      <p class="win-rate">
+        勝率：<strong id="winRate">0</strong>%
+      </p>
+
+      <button id="resetScore">スコアリセット</button>
+
+      <div class="camera-buttons">
+        <button id="start">カメラ起動</button>
+        <button id="stop">カメラ停止</button>
+      </div>
+
+    </section>
+
+    <!-- PC用テストモード -->
+    <section id="testMode">
+      <h3>PC用テストモード</h3>
+
+      <button id="testRock">✊ グー</button>
+      <button id="testScissors">✌️ チョキ</button>
+      <button id="testPaper">✋ パー</button>
+    </section>
+
+  </main>
+
+  <script type="module" src="gesuture-app_script.js"></script>
+
+</body>
+</html>
