@@ -224,7 +224,7 @@
     margin-bottom: 60px;
   }
   .blog-list .post-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 
   /* ブログ詳細 */
