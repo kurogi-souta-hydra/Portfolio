@@ -3,9 +3,7 @@ import {
   FilesetResolver
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
 
-const camera = document.querySelector("#camera");
-const result = document.querySelector("#result");
-const score = document.querySelector("#score");
+const camera = document.querySelector("#playerCamera");
 const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
@@ -254,34 +252,8 @@ function detectGesture() {
       const gesture = hand.categoryName;
       updatePlayer(gesture);
 
-      // 認識結果を表示
-      if (gesture === "Closed_Fist") {
-        result.textContent = "✊ グー";
-      } else if (gesture === "Victory") {
-        result.textContent = "✌️ チョキ";
-      } else if (gesture === "Open_Palm") {
-        result.textContent = "✋ パー";
-      } else if (gesture === "Thumb_Up") {
-        result.textContent = "👍 いいね";
-      } else if (gesture === "Thumb_Down") {
-        result.textContent = "👎 よくない";
-      } else if (gesture === "Pointing_Up") {
-        result.textContent = "☝️ 人差し指";
-      } else if (gesture === "ILoveYou") {
-        result.textContent = "🤟 I LOVE YOU";
-      } else {
-        result.textContent = gesture;
-      }
-
-      score.textContent =
-        Math.round(hand.score * 100) + "%";
-
     } else {
-
-      result.textContent = "未認識";
-      score.textContent = "";
       updatePlayer("");
-
     }
 
   }
@@ -304,8 +276,6 @@ function stopCamera() {
 
   camera.srcObject = null;
 
-  result.textContent = "未認識";
-  score.textContent = "";
   status.textContent = "カメラ停止中";
   updatePlayer("");
 
