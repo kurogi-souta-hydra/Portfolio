@@ -265,6 +265,30 @@ profile-item 共通
     margin-top:30px;
   }
   /*-------------------------------------------
+  Parallax
+  -------------------------------------------*/
+  .parallax {
+    height: 70svh;
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: 55% center;
+    clip-path: ellipse(70% 65% at 50% 50%);
+  }
+  /*-------------------------------------------
+  aboutbtn, worksbtn, blogbtn
+  -------------------------------------------*/
+  .aboutbtn,
+  .worksbtn,
+  .blogbtn {
+    padding: 70px 16px;
+    margin-bottom: 24px;
+    clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+  }
+
+  .worksbtn {
+    clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%);
+  }
+  /*-------------------------------------------
   profile-item 共通
   -------------------------------------------*/
   .profile-item {

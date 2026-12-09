@@ -1,234 +1,129 @@
-// Matter.jsを使ったボール落下ゲーム1⃣
-// const { Engine, Render, Runner, Bodies, Composite } = Matter;
-// const engine = Engine.create();
-// const render = Render.create({
-//   element: document.querySelector('#stage'),
-//   engine: engine,
-//   options: {
-//     width: 600,
-//     height: 600,
-//     wireframes: false,
-//     background: '#18243a'
-//   }
-// });
-// const floor = Bodies.rectangle(300, 590, 600, 20, {
-//   isStatic: true
-// });
-// const ball = Bodies.circle(300, 40, 12, {
-//   restitution: 0.8,
-//   render: { fillStyle: '#ffd166' }
-// });
-// Composite.add(engine.world, [floor, ball]);
-// Render.run(render);
-// Runner.run(Runner.create(), engine);
-
-// Matter.jsを使ったボール落下ゲーム2⃣
-const { Engine, Render, Runner, Bodies, Composite, Events } = Matter; // Matter.jsのモジュールを読み込む
-const engine = Engine.create(); // エンジンを作成
-const render = Render.create({ // レンダラーを作成
-  element: document.querySelector('#stage'), // 描画先のDOM要素を指定
-  engine,
-  options: {
-    width: 600,
-    height: 600,
-    wireframes: false,
-    background: '#18243a'
-  }
-});
-// 壁を作る関数
-const wall = (x, y, w, h) =>
-  Bodies.rectangle(x, y, w, h, {
-    isStatic: true,
-    render: { fillStyle: '#7185a7' }
-  });
-// 壁を追加
-Composite.add(engine.world, [
-  wall(5, 300, 10, 600),
-  wall(595, 300, 10, 600),
-  wall(300, 590, 600, 20)
-]);
-//  ピンを追加
-for (let row = 0; row < 6; row++) {
-  for (let col = 0; col < 7; col++) {
-    const x = 60 + col * 70 + (row % 2) * 35;
-    const y = 120 + row * 60;
-    const pin = Bodies.circle(x, y, 8, {
-      isStatic: true,
-      render: { fillStyle: '#55d6be' }
+const { Engine, Render, Runner, Bodies, Composite, Events } = Matter; // Matter.jsから物理エンジンや描画、イベント処理に使う機能を取り出す
+const engine = Engine.create(); // 物理演算を行うエンジンを作成する
+const render = Render.create({ // Matter.jsの描画設定を作り始める
+  element: document.querySelector('#stage'), engine, // 描画先の要素と物理エンジンを指定する
+  options: { width: 600, height: 600, // 描画領域の幅と高さを600ピクセルにする
+    wireframes: false, background: '#18243a' } // ワイヤーフレーム表示を無効にし、背景色を指定する
+}); // 描画設定を作成する
+const wall = (x, y, w, h) => Bodies.rectangle(x, y, w, h, // 指定位置とサイズの壁となる長方形を作る関数
+  { isStatic: true, render: { fillStyle: '#7185a7' } }); // 壁を固定し、見た目の色を指定する
+Composite.add(engine.world, [ // 以下の壁を物理世界に追加する
+  wall(5, 300, 10, 600), wall(595, 300, 10, 600), // ステージ左右の壁を作る
+  wall(300, 590, 600, 20) // ステージ下端の壁を作る
+]); // 壁の追加を完了する
+const pinXs = []; // ピンの横座標を保存する
+for (let row = 0; row < 7; row++) { // ピンを上段から順に7段作る
+  const pinCount = row + 1; // 上段は1個、下段へ1個ずつ増やす
+  const startX = 300 - row * 35; // 段全体をステージ中央に配置する
+  for (let col = 0; col < pinCount; col++) { // その段のピン数だけ繰り返す
+    const pinX = startX + col * 70; // ピンの横座標を決める
+    pinXs.push(pinX); // 横座標を記録する
+    Composite.add(engine.world, Bodies.circle( // ピンを円形の物体として物理世界に追加する
+      pinX, // ピンの横座標を指定する
+      120 + row * 60, 8, // 段に応じた縦座標とピンの半径を指定する
+      { isStatic: true, render: { fillStyle: '#FFFFFF' } } // ピンを固定し、表示色を設定する
+    )); // 円形ピンの追加を完了する
+  } // 1段分のピン配置を終える
+} // すべての段のピン配置を終える
+const points = [0, 50, 100, 50, 0]; // 左右から中央へ高くなる5つの得点を設定する
+const colors = ['#446399', '#496b91', '#9c6c26', '#496b91', '#446399']; // 各得点ゾーンの表示色を設定する
+const hundredPointSound = new Audio('sound/ボウリングのピンを倒す1.mp3'); // 100点獲得時に再生する音声
+const zones = points.map((value, i) => Bodies.rectangle( // 得点ごとに対応するゾーンの長方形を作る
+  i * 120 + 60, 560, 120, 70, { // 各ゾーンを横120ピクセルでステージ下部に配置する
+    isStatic: true, isSensor: true, // ゾーンを固定し、衝突検出のみ行うセンサーにする
+    label: 'zone-' + i, render: { fillStyle: colors[i] } // ゾーン識別用ラベルと対応する表示色を設定する
+  } // ゾーンの物理設定を閉じる
+)); // 5つのゾーンを配列として作成する
+Composite.add(engine.world, zones); // すべての得点ゾーンを物理世界に追加する
+let ball = null; // 現在落下している球を保持し、未投入状態はnullで表す
+let score = 0; // 現在の合計得点を0点で初期化する
+let remaining = 10; // 投入できる残りの球数を10球に設定する
+let finished = false; // ゲームが終了しているかどうかを記録する
+let startedAt = 0; // 球を投入した時点の経過時間を記録する
+const target = 500; // クリアに必要な目標得点を設定する
+const drop = document.querySelector('#drop'); // 球を投入するボタンを取得する
+const position = document.querySelector('#position'); // 球の投入位置を選ぶ入力欄を取得する
+const status = document.querySelector('#status'); // 得点と残り球数を表示する要素を取得する
+const message = document.querySelector('#message'); // 投入や結果のメッセージを表示する要素を取得する
+function update() { // ゲーム状態に合わせて画面表示とボタンを更新する関数
+  status.textContent = '得点: ' + score + ' / ' + target // 現在の得点と目標得点を表示する
+    + '　残り: ' + remaining; // 残りの球数を表示に加える
+  drop.disabled = Boolean(ball) || finished; // 球が落下中またはゲーム終了後は投入ボタンを無効にする
+} // 画面更新関数を定義し終える
+function finishBall(value) { // 球を確定し、指定点を加算する関数
+  if (!ball) return; // 対象の球がなければ何もせず終了する（二重処理を防ぐ）
+  Composite.remove(engine.world, ball); // 球を物理世界から取り除く
+  ball = null; // 球を未投入状態に戻し、再度の得点処理を防ぐ
+  score += value; // 確定した点数を合計得点に加える
+  if (value === 100) { // 100点ゾーンに入ったか確認する
+    hundredPointSound.currentTime = 0; // 音声を先頭から再生できるようにする
+    hundredPointSound.play().catch(error => { // 100点獲得音を再生する
+      console.error('100点獲得音を再生できませんでした。', error); // 再生できない場合は原因を記録する
     });
-    Composite.add(engine.world, pin);
-  }
-}
-let ball = null;
-const drop = document.querySelector('#drop');
-const position = document.querySelector('#position');
-const message = document.querySelector('#message');
-drop.addEventListener('click', () => {
-  if (ball) return;
-
-  // 入力値を数値に変換してボールのx座標に設定
-  const x = Number(position.value);
-  ball = Bodies.circle(x, 35, 12, {
-    // ボールの跳ね返りと摩擦を設定
-    restitution: 0.65,
-    // 摩擦を設定
-    friction: 0.02,
-    render: { fillStyle: '#ffd166' }
-  });
-  // ボールをワールドに追加して落下開始
-  Composite.add(engine.world, ball);
-  drop.disabled = true;
-  message.textContent = '落下中…';
-});
-// ボールが床に到着したら削除してボタンを有効化
-Events.on(engine, 'afterUpdate', () => {
-  if (!ball || ball.position.y < 550) return;
-  Composite.remove(engine.world, ball);
-  ball = null;
-  drop.disabled = false;
-  message.textContent = '到着！ 次のボールを落とそう。';
-});
-// リセットボタンでボールを削除してボタンを有効化
-document.querySelector('#reset').addEventListener('click', () => {
-  if (ball) Composite.remove(engine.world, ball);
-  ball = null;
-  drop.disabled = false;
-  message.textContent = '';
-});
-// レンダリングとエンジンの実行
-Render.run(render);
-Runner.run(Runner.create(), engine);
-
-// Matter.jsを使ったボール落下ゲーム3⃣
-// const { Engine, Render, Runner, Bodies, Composite, Events } = Matter;
-// const engine = Engine.create();
-// const render = Render.create({
-//   element: document.querySelector('#stage'),
-//   engine,
-//   options: {
-//     width: 600,
-//     height: 600,
-//     wireframes: false,
-//     background: '#18243a'
-//   }
-// });
-// const wall = (x, y, w, h) =>
-//   Bodies.rectangle(x, y, w, h, {
-//     isStatic: true,
-//     render: { fillStyle: '#7185a7' }
-//   });
-// Composite.add(engine.world, [
-//   wall(5, 300, 10, 600),
-//   wall(595, 300, 10, 600),
-//   wall(300, 590, 600, 20)
-// ]);
-// for (let row = 0; row < 6; row++) {
-//   for (let col = 0; col < 7; col++) {
-//     Composite.add(engine.world, Bodies.circle(
-//       60 + col * 70 + (row % 2) * 35,
-//       120 + row * 60,
-//       8,
-//       { isStatic: true, render: { fillStyle: '#55d6be' } }
-//     ));
-//   }
-// }
-// const points = [10, 20, 50, 20, 10];
-// const colors = ['#446399', '#496b91', '#9c6c26', '#496b91', '#446399'];
-// const zones = points.map((value, i) => Bodies.rectangle(
-//   i * 120 + 60,
-//   560,
-//   120,
-//   70,
-//   {
-//     isStatic: true,
-//     isSensor: true,
-//     label: 'zone-' + i,
-//     render: { fillStyle: colors[i] }
-//   }
-// ));
-// Composite.add(engine.world, zones);
-// let ball = null;
-// let score = 0;
-// let remaining = 5;
-// let finished = false;
-// let startedAt = 0;
-// const target = 100;
-// const drop = document.querySelector('#drop');
-// const position = document.querySelector('#position');
-// const status = document.querySelector('#status');
-// const message = document.querySelector('#message');
-// function update() {
-//   status.textContent = '得点: ' + score + ' / ' + target
-//     + '　残り: ' + remaining;
-//   drop.disabled = Boolean(ball) || finished;
-// }
-// function finishBall(value) {
-//   if (!ball) return;
-//   Composite.remove(engine.world, ball);
-//   ball = null;
-//   score += value;
-//   message.textContent = '+' + value + ' 点';
-//   if (score >= target) {
-//     finished = true;
-//     message.textContent += '　クリア！';
-//   } else if (remaining === 0) {
-//     finished = true;
-//     message.textContent += '　ゲームオーバー';
-//   }
-//   update();
-// }
-// drop.addEventListener('click', () => {
-//   if (ball || finished || remaining <= 0) return;
-//   remaining--;
-//   ball = Bodies.circle(Number(position.value), 35, 12, {
-//     restitution: 0.65,
-//     friction: 0.02,
-//     render: { fillStyle: '#ffd166' }
-//   });
-//   startedAt = engine.timing.timestamp;
-//   Composite.add(engine.world, ball);
-//   message.textContent = '落下中…';
-//   update();
-// });
-// Events.on(engine, 'collisionStart', event => {
-//   if (!ball) return;
-//   for (const pair of event.pairs) {
-//     const other = pair.bodyA === ball
-//       ? pair.bodyB
-//       : pair.bodyB === ball
-//         ? pair.bodyA
-//         : null;
-//     if (!zones.includes(other)) continue;
-//     // 境界で2ゾーンに当たっても、中心座標で1つに決める
-//     const i = Math.max(0, Math.min(4, Math.floor(ball.position.x / 120)));
-//     finishBall(points[i]);
-//     break;
-//   }
-// });
-// Events.on(engine, 'afterUpdate', () => {
-//   if (ball && engine.timing.timestamp - startedAt > 12000) {
-//     finishBall(0);
-//     message.textContent += '（時間切れ）';
-//   }
-// });
-// Events.on(render, 'afterRender', () => {
-//   const ctx = render.context;
-//   ctx.save();
-//   ctx.font = 'bold 20px sans-serif';
-//   ctx.fillStyle = 'white';
-//   ctx.textAlign = 'center';
-//   points.forEach((value, i) => ctx.fillText(value + '点', i * 120 + 60, 570));
-//   ctx.restore();
-// });
-// document.querySelector('#reset').addEventListener('click', () => {
-//   if (ball) Composite.remove(engine.world, ball);
-//   ball = null;
-//   score = 0;
-//   remaining = 5;
-//   finished = false;
-//   message.textContent = '';
-//   update();
-// });
-// update();
-// Render.run(render);
-// Runner.run(Runner.create(), engine);
+  } // 100点獲得時の音声処理を終える
+  message.textContent = '+' + value + ' 点'; // 今回獲得した点数を表示する
+  if (score >= target) { // 合計得点が目標以上か確認する
+    finished = true; // 目標達成によりゲームを終了状態にする
+    message.textContent += '　クリア！'; // クリアしたことをメッセージに追加する
+  } else if (remaining === 0) { // 目標未達成で残り球数がないか確認する
+    finished = true; // 球を使い切ったためゲームを終了状態にする
+    message.textContent += '　ゲームオーバー'; // ゲームオーバーをメッセージに追加する
+  } // ゲーム終了条件の判定を終える
+  update(); // 得点、残り球数、ボタン状態を画面に反映する
+} // 球の確定処理を定義し終える
+drop.addEventListener('click', () => { // 投入ボタンがクリックされたときの処理を登録する
+  if (ball || finished || remaining <= 0) return; // 落下中、終了後、球切れのいずれかなら投入しない
+  remaining--; // 投入する球の分だけ残り球数を減らす
+  let startX = Number(position.value); // 入力された横位置を球の開始位置にする
+  if (pinXs.includes(startX)) { // 球の真上にピンがあるか確認する
+    startX += startX < 300 ? 1 : -1; // 同じ横座標なら球を1ピクセル横へずらす
+  } // ピンとの座標重なり判定を終える
+  ball = Bodies.circle(startX, 35, 12, { // 調整した横位置に球を作る
+    restitution: 0.65, friction: 0.02, // 跳ね返りやすさと摩擦の強さを設定する
+    render: { fillStyle: '#2196F3' } // 球の表示色を設定する
+  }); // 球の作成を完了する
+  startedAt = engine.timing.timestamp; // 12秒の判定に使う開始時刻を記録する
+  Composite.add(engine.world, ball); // 作成した球を物理世界に追加する
+  message.textContent = '落下中…'; // 球が落下中であることを表示する
+  update(); // 残り球数とボタン状態を画面に反映する
+}); // 投入ボタンのクリック処理を登録し終える
+Events.on(engine, 'collisionStart', event => { // 物体同士が接触を開始したときの処理を登録する
+  if (!ball) return; // 落下中の球がなければ接触イベントを無視する
+  for (const pair of event.pairs) { // 今回発生したすべての接触組を順に調べる
+    const other = pair.bodyA === ball ? pair.bodyB // 球がA側なら、接触相手はB側とする
+      : pair.bodyB === ball ? pair.bodyA : null; // 球がB側ならA側を相手とし、どちらでもなければnullにする
+    if (!zones.includes(other)) continue; // 接触相手が得点ゾーンでなければ次の接触組へ進む
+    // 境界で2ゾーンに当たっても、中心座標で1つに決める // 球の中心位置を基準にして得点ゾーンを1つだけ選ぶ
+    const i = Math.max(0, Math.min(4, // ゾーン番号が0から4の範囲に収まるようにする
+      Math.floor(ball.position.x / 120))); // 球の中心の横座標からゾーン番号を計算する // 
+    finishBall(points[i]); // 該当ゾーンの点数を確定して球を取り除く
+    break; // 得点処理を1回だけ行い、接触組の確認を終える
+  } // 今回の接触組の確認を終える
+}); // 接触開始イベントの処理を登録し終える
+Events.on(engine, 'afterUpdate', () => { // 物理演算の更新後に実行する処理を登録する
+  if (ball && engine.timing.timestamp - startedAt > 12000) { // 球があり、投入から12秒を超えたか判定する
+    finishBall(0); // 時間切れの球を0点として確定し、物理世界から取り除く
+    message.textContent += '（時間切れ）'; // 時間切れだったことをメッセージに追加する
+  } // 時間切れの場合の処理を終える
+}); // 物理演算更新後の処理を登録し終える
+Events.on(render, 'afterRender', () => { // 描画が終わるたびに得点表示を描く処理を登録する
+  const ctx = render.context; // 描画に使うCanvasのコンテキストを取得する
+  ctx.save(); // 描画設定を一時保存して後の描画に影響させない
+  ctx.font = 'bold 20px sans-serif'; // 得点表示のフォントと文字サイズを設定する
+  ctx.fillStyle = 'white'; // 得点表示の文字色を白にする
+  ctx.textAlign = 'center'; // 得点表示を指定位置の中央揃えにする
+  points.forEach((value, i) => ctx.fillText(value + '点', i * 120 + 60, 570)); // 各ゾーンの中央に得点を描く
+  ctx.restore(); // 一時保存した描画設定に戻す
+}); // 描画後の得点表示処理を登録し終える
+document.querySelector('#reset').addEventListener('click', () => { // リセットボタンのクリック処理を登録する
+  if (ball) Composite.remove(engine.world, ball); // 落下中の球があれば物理世界から取り除く
+  ball = null; // 落下中の球がない状態にする
+  score = 0; // 合計得点を0点に戻す
+  remaining = 10; // 残り球数を10球に戻す
+  finished = false; // ゲーム終了状態を解除する
+  message.textContent = ''; // 表示中のメッセージを消す
+  update(); // リセット後の状態を画面に反映する
+}); // リセットボタンのクリック処理を登録し終える
+update(); // 初期状態の得点、球数、ボタン状態を表示する
+Render.run(render); // Matter.jsの描画ループを開始する
+Runner.run(Runner.create(), engine); // 物理演算の更新ループを開始する
