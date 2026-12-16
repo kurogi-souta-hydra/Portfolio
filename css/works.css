@@ -1,50 +1,150 @@
-iframe {
-  border: none;
+/* 作品一覧 */
+.works-list {
+  margin-bottom: 80px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 32px 24px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d5dbe3;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(27, 45, 59, 0.08);
+}
+
+.work-screenshot {
+  margin: 0;
+  background: #edf0f3;
+}
+
+.work-screenshot-link {
+  display: block;
+  overflow: hidden;
+}
+
+.work-screenshot-link img {
+  transition: transform 0.2s ease;
+}
+
+.work-screenshot-link:hover {
+  opacity: 1;
+}
+
+.work-screenshot-link:hover img {
+  transform: scale(1.02);
+}
+
+.work-screenshot-link:focus-visible {
+  outline: 3px solid #e49b38;
+  outline-offset: -3px;
+}
+
+.work-screenshot img {
+  display: block;
   width: 100%;
-  height: 700px;
-  max-width: 100%;
-  max-height: 100%;
-  margin-bottom: 30px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 
-.game-description {
-  max-width: 800px;
-  margin: 30px auto;
-  padding: 20px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  text-align: left;
+.work-screenshot figcaption {
+  padding: 6px 16px;
+  color: #64707d;
+  font-size: 12px;
+  text-align: right;
 }
 
-.game-description h3 {
-  border-bottom: 2px solid #333;
-  padding-bottom: 8px;
+.work-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 8px 22px 22px;
+}
+
+.work-title {
+  margin-bottom: 18px;
+  color: #203d4e;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.work-details {
+  flex: 1;
   margin-bottom: 20px;
 }
 
-.description-list dt {
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: #333;
-  margin-top: 15px;
+.work-details div {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e4e8ec;
 }
 
-.description-list dd {
-  margin-left: 0;
-  margin-bottom: 15px;
-  color: #555;
-  line-height: 1.6;
+.work-details dt {
+  color: #315b70;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
 }
 
-.description-list ul {
-  padding-left: 20px;
-  margin: 5px 0;
+.work-details dd {
+  color: #303943;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-.page-head-text .btn {
-  display: inline-block;
-  padding: 20px 60px;
-  background-color: #d7f3d8;
-  border: 1px solid #707070;
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #24566a;
+  color: #fff;
   font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.work-link:hover {
+  background: #173d4d;
+  opacity: 1;
+}
+
+.work-link:focus-visible {
+  outline: 3px solid #e49b38;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 767px) {
+  .works-list {
+    margin-bottom: 60px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .work-content {
+    padding: 8px 18px 20px;
+  }
+
+  .work-title {
+    font-size: 20px;
+  }
+
+  .work-details div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }

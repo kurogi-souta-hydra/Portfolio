@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ランダムに生成される迷路を探索するゲーム">
+    <title>Maze Explorer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="maze_style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- タイトル -->
+        <header class="game-header">
+            <h1>Maze Explorer</h1>
+            <p>迷路を探索してゴールを目指そう！</p>
+        </header>
+
+        <!-- ゲーム情報 -->
+        <section class="game-info">
+
+            <div class="info-item">
+                <span>TIME</span>
+                <p id="timer">00:00</p>
+            </div>
+
+            <div class="info-item">
+                <span>KEY</span>
+                <p id="key-count">0 / 1</p>
+            </div>
+
+            <div class="info-item">
+                <span>SCORE</span>
+                <p id="score">0</p>
+            </div>
+
+        </section>
+
+        <!-- ゲーム画面 -->
+        <main class="game-main">
+
+            <div class="maze-wrapper">
+                <canvas id="maze-canvas">
+                    お使いのブラウザはCanvasに対応していません。
+                </canvas>
+            </div>
+
+        </main>
+
+        <!-- ゲーム操作 -->
+        <section class="game-menu">
+            <button id="start-button">ゲームスタート</button>
+            <button id="restart-button">リスタート</button>
+        </section>
+
+        <!-- スマホ操作ボタン -->
+        <section class="direction-controls" aria-label="迷路の移動操作">
+            <div class="direction-buttons">
+                <button id="move-up" aria-label="上へ移動">↑</button>
+
+                <div class="horizontal-buttons">
+                    <button id="move-left" aria-label="左へ移動">←</button>
+                    <button id="move-down" aria-label="下へ移動">↓</button>
+                    <button id="move-right" aria-label="右へ移動">→</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 操作方法の詳細はスクロール下に配置 -->
+        <section class="game-controls">
+            <h2>操作方法</h2>
+            <p>PC：矢印キー / WASD</p>
+            <p>スマホ：画面下のボタン</p>
+        </section>
+
+        <!-- メッセージ表示 -->
+        <div id="game-message" role="status" aria-live="polite">
+            ゲームスタートを押して冒険を始めよう！
+        </div>
+
+        <!-- ルール説明 -->
+        <section class="game-description">
+
+            <h2>GAME RULE</h2>
+
+            <ul>
+                <li>迷路の中にある鍵を探そう。</li>
+                <li>鍵を手に入れたらゴールを目指そう。</li>
+                <li>できるだけ早く脱出しよう！</li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="maze_script.js"></script>
+
+</body>
+</html>

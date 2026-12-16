@@ -64,75 +64,167 @@
         </h1>
       </div>
 
-      <div class="page-head-text wrapper">
-        <p class="title">これまでに制作した作品を<br class="sp">紹介しています。</p>
-        <p class="text">学習を通して制作したWebサイトやゲームなどを掲載しています。<br>ゲームは実際にプレイできますので、ぜひお楽しみください！</p>
-      </div>
-
-      <!-- 中身 -->
-      <div>
-        <iframe src="https://kurogi-souta-hydra.github.io/EternalDay_Web/" width="100%" height="700" frameborder="0" loading="lazy"></iframe>
-      </div>
-
-      <section class="game-description">
-        <h3>作品概要（5W1H）</h3>
-        <dl class="description-list">
-          <dt>開発動機</dt>
-          <dd>UnityとC#を使った2Dゲーム制作スキルを身につけるため</dd>
-
-          <dt>ターゲット</dt>
-          <dd>手軽にドット絵風のRPGを楽しみたい方</dd>
-
-          <dt>概要</dt>
-          <dd>
-            <ul>
-              <li><strong>作品名：</strong>Eternal Day</li>
-              <li><strong>ジャンル：</strong>2D RPG</li>
-              <li><strong>特徴：</strong>レトロなドット絵の世界観とシンプルな操作感で、誰でも短時間で手軽にプレイ可能</li>
-            </ul>
-          </dd>
-
-          <dt>動作環境</dt>
-          <dd>
-            <ul>
-              <li><strong>プラットフォーム：</strong>Webブラウザ（WebGL対応）</li>
-              <li><strong>対応環境：</strong>PCブラウザ（Chrome, Edge, Safari等）</li>
-            </ul>
-          </dd>
-
-          <dt>開発期間</dt>
-          <dd>2026年5月～12月（約7ヶ月）</dd>
-          
-          <dt>工夫点・使用技術</dt>
-          <dd>
-            <ul>
-              <li><strong>使用技術：</strong>Unity, C#, WebGL</li>
-              <li><strong>工夫点：</strong>
-                <ul>
-                  <li>タイルマップを活用した見下ろし型フィールドの構築</li>
-                  <li>キャラクターの滑らかな移動と自然な衝突判定（コライダー設定）の実装</li>
-                </ul>
-              </li>
-            </ul>
-          </dd>
-        </dl>
+      <!-- 作品紹介 -->
+      <section class="works-list wrapper" aria-label="制作作品">
+        <ul class="works-grid">
+          <!-- 1つ目 -->
+          <li class="work-card">
+            <figure class="work-screenshot">
+              <a class="work-screenshot-link" href="https://kurogi-souta-hydra.github.io/EternalDay_Web/" target="_blank" rel="noopener noreferrer">
+                <img src="img/works/EternalDay.png" alt="Eternal Dayのタイトル画面">
+              </a>
+              <figcaption>作品スクリーンショット</figcaption>
+            </figure>
+            <div class="work-content">
+              <h2 class="work-title">Eternal Day</h2>
+              <dl class="work-details">
+                <div>
+                  <dt>概要・制作目的</dt>
+                  <dd>UnityとC#による2Dゲーム制作を学ぶために制作したRPGです。レトロなドット絵の世界を舞台に、ブラウザーで遊べる形で公開しています。</dd>
+                </div>
+                <div>
+                  <dt>主な機能・操作方法</dt>
+                  <dd>タイトル画面の「はじめから」からゲームを開始できます。以降の操作はゲーム内の案内に従ってください。</dd>
+                </div>
+                <div>
+                  <dt>使用技術</dt>
+                  <dd>Unity、C#、WebGL</dd>
+                </div>
+                <div>
+                  <dt>工夫した点</dt>
+                  <dd>タイルマップを使った見下ろし型フィールドを構成し、キャラクターの移動とコライダーによる衝突判定を調整しました。</dd>
+                </div>
+              </dl>
+              <a class="work-link" href="https://kurogi-souta-hydra.github.io/EternalDay_Web/" target="_blank" rel="noopener noreferrer">作品をプレイ <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <!-- 2つ目 -->
+          <li class="work-card">
+            <figure class="work-screenshot">
+              <a class="work-screenshot-link" href="works/maze-app/maze_index.html" target="_blank" rel="noopener noreferrer">
+                <img src="img/works/MazeExplorer.png" alt="Maze Explorerのプレイ画面：迷路とプレイヤー、鍵、ゴール">
+              </a>
+              <figcaption>作品スクリーンショット</figcaption>
+            </figure>
+            <div class="work-content">
+              <h2 class="work-title">Maze Explorer</h2>
+              <dl class="work-details">
+                <div>
+                  <dt>概要・制作目的</dt>
+                  <dd>迷路生成から鍵の取得、クリアまでのゲーム進行を実装することを目的に制作した探索ゲームです。Canvas描画とキーボード・タッチ操作に対応しています。</dd>
+                </div>
+                <div>
+                  <dt>主な機能・操作方法</dt>
+                  <dd>ゲーム開始後、矢印キーまたはWASD、画面上の方向ボタンで移動します。鍵を取ってからゴールへ向かい、クリア時間と移動回数に応じたスコアを競います。</dd>
+                </div>
+                <div>
+                  <dt>使用技術</dt>
+                  <dd>HTML、CSS、JavaScript、Canvas API</dd>
+                </div>
+                <div>
+                  <dt>工夫した点</dt>
+                  <dd>深さ優先探索で毎回異なる迷路を生成します。壁の通過制限、鍵の取得、ゴール判定、タイマーとスコア更新を連携させました。</dd>
+                </div>
+              </dl>
+              <a class="work-link" href="works/maze-app/maze_index.html" target="_blank" rel="noopener noreferrer">作品をプレイ <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <!-- 3つ目 -->
+          <li class="work-card">
+            <figure class="work-screenshot">
+              <a class="work-screenshot-link" href="works/gesuture-app/gesuture-app_index.html" target="_blank" rel="noopener noreferrer">
+                <img src="img/works/AIじゃんけん.png" alt="AIじゃんけんの対戦画面">
+              </a>
+              <figcaption>作品スクリーンショット</figcaption>
+            </figure>
+            <div class="work-content">
+              <h2 class="work-title">AIじゃんけん</h2>
+              <dl class="work-details">
+                <div>
+                  <dt>概要・制作目的</dt>
+                  <dd>ブラウザーのカメラ機能とジェスチャー認識AIを連携させることを目的に制作した、手の形で対戦するじゃんけんアプリです。</dd>
+                </div>
+                <div>
+                  <dt>主な機能・操作方法</dt>
+                  <dd>カメラを起動してグー・チョキ・パーを出し、「じゃんけんポン！」を押します。カメラを使わない場合はPC用テストボタンで手を選べます。勝敗は保存され、勝率と一緒に表示されます。</dd>
+                </div>
+                <div>
+                  <dt>使用技術・ライブラリ</dt>
+                  <dd>HTML、CSS、JavaScript、MediaPipe Tasks Vision、カメラAPI、localStorage</dd>
+                </div>
+                <div>
+                  <dt>工夫した点</dt>
+                  <dd>実カメラとテスト操作の両方を用意し、カメラが使えない環境でもゲームを試せるようにしました。対戦成績はブラウザーに保存します。</dd>
+                </div>
+              </dl>
+              <a class="work-link" href="works/gesuture-app/gesuture-app_index.html" target="_blank" rel="noopener noreferrer">作品を利用する <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <!-- 4つ目 -->
+          <li class="work-card">
+            <figure class="work-screenshot">
+              <a class="work-screenshot-link" href="works/ball-drop/ball-drop_index.html" target="_blank" rel="noopener noreferrer">
+                <img src="img/works/BallDropBowling.png" alt="Ball Drop Bowlingのピンと得点ゾーン">
+              </a>
+              <figcaption>作品スクリーンショット</figcaption>
+            </figure>
+            <div class="work-content">
+              <h2 class="work-title">Ball Drop Bowling</h2>
+              <dl class="work-details">
+                <div>
+                  <dt>概要・制作目的</dt>
+                  <dd>Matter.jsによる物理演算を使ったゲーム制作を学ぶために制作した、落下するボールで得点ゾーンを狙うブラウザーゲームです。</dd>
+                </div>
+                <div>
+                  <dt>主な機能・操作方法</dt>
+                  <dd>スライダーで落下位置を選び、「ボールを落とす」を押します。10球以内に合計500点を目指します。リセットで得点と残り球数を初期化できます。</dd>
+                </div>
+                <div>
+                  <dt>使用技術・ライブラリ</dt>
+                  <dd>HTML、CSS、JavaScript、Matter.js</dd>
+                </div>
+                <div>
+                  <dt>工夫した点</dt>
+                  <dd>衝突イベントを使ってボールが入った得点ゾーンを判定します。境界付近でも二重加点しないよう、ボールの中心座標から得点を決めています。</dd>
+                </div>
+              </dl>
+              <a class="work-link" href="works/ball-drop/ball-drop_index.html" target="_blank" rel="noopener noreferrer">作品をプレイ <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <!-- 5つ目 -->
+          <li class="work-card">
+            <figure class="work-screenshot">
+              <a class="work-screenshot-link" href="works/reverse-gravity_index.html" target="_blank" rel="noopener noreferrer">
+                <img src="img/works/ReverseGravity.png" alt="Reverse Gravityで浮かび上がる図形">
+              </a>
+              <figcaption>作品スクリーンショット</figcaption>
+            </figure>
+            <div class="work-content">
+              <h2 class="work-title">Reverse Gravity</h2>
+              <dl class="work-details">
+                <div>
+                  <dt>概要・制作目的</dt>
+                  <dd>Matter.jsで重力を反転させ、図形の動きを観察・操作する物理演算デモです。重力設定とマウス操作の連携を試しました。</dd>
+                </div>
+                <div>
+                  <dt>主な機能・操作方法</dt>
+                  <dd>画面内の図形をマウスでドラッグして動かせます。図形同士の衝突や、上向きの重力による動きを確認できます。</dd>
+                </div>
+                <div>
+                  <dt>使用技術・ライブラリ</dt>
+                  <dd>HTML、CSS、JavaScript、Matter.js 0.20.0</dd>
+                </div>
+                <div>
+                  <dt>工夫した点</dt>
+                  <dd>大きさや形の異なる物体を複数配置し、重力反転後の挙動を見比べられるようにしました。MouseConstraintで物体を直接操作できます。</dd>
+                </div>
+              </dl>
+              <a class="work-link" href="works/reverse-gravity_index.html" target="_blank" rel="noopener noreferrer">作品を利用する <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ul>
       </section>
-      
-      <!-- 画像認識 -->
-      <div class="page-head-text">
-        <a href="works/gesuture-app/gesuture-app_index.html" class="btn">MediaPipeを活用したじゃんけんアプリ</a>
-      </div>
-      <!-- ボール落下ゲーム -->
-      <div class="page-head-text">
-        <a href="works/ball-drop/index.html" class="btn">Matter.jsで物理演算ゲーム</a>
-      </div>
-      <!-- Reverse Gravity -->
-      <div class="page-head-text">
-        <a href="works/gravity.html" class="btn">Matter.jsのReverse Gravity</a>
-      </div>
-      
-      <!-- /中身 -->
-
+      <!-- /作品紹介 -->
 
       <section class="contact">
         <h2 class="section-title">お問い合わせ</h2>
