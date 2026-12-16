@@ -68,27 +68,50 @@
       <!-- profile -->
       <section id="profile">
         <div class="profile-item wrapper">
-          <div class="img">
+          <figure class="profile-visual">
             <img src="img/about/FrostHydra.jpg" alt="FrostHydraの画像">
-            <div class="circle">Frost Hydra</div>
-          </div>
+            <figcaption>Frost Hydra</figcaption>
+          </figure>
           <div class="detail">
-            <ul>
-              <li>名前：黒木 蒼太</li>
-              <li>学校：宮崎情報ビジネス専門学校</li>
-              <li>目指している職種：特に決まっていない</li>
-              <li>一言紹介：宮崎県在住の専門学生です。<br>HTML・CSS・JavaScriptやPython・Javaを学習しています。</li>
-              <li>趣味：ゲーム、動画視聴</li>
-            </ul>
+            <p class="profile-eyebrow">ABOUT ME</p>
+            <h2 class="profile-name">黒木 蒼太</h2>
+            <p class="profile-intro">宮崎県在住の専門学生です。HTML・CSS・JavaScriptやPython・Javaを学習しています。</p>
+            <dl class="profile-facts">
+              <div>
+                <dt>学校</dt>
+                <dd>宮崎情報ビジネス専門学校</dd>
+              </div>
+              <div>
+                <dt>目指している職種</dt>
+                <dd>特に決まっていない</dd>
+              </div>
+              <div>
+                <dt>趣味</dt>
+                <dd>ゲーム、動画視聴</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
       <!-- /profile -->
-      <div class="youtube">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/g3Xd8O2OyyQ?si=27MsyK62ybTuAkVF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p>小学生の頃に叔父さんがプレゼントしてくれたゲームです。</p>
-        <p>人生初のゲームで、この頃からゲームが大好きになりました。</p>
-      </div>
+
+      <section class="game-origin wrapper" aria-labelledby="game-origin-title">
+        <div class="game-origin-copy">
+          <p class="profile-eyebrow">MY STORY</p>
+          <h2 id="game-origin-title">ゲームが好きになったきっかけ</h2>
+          <p>小学生の頃、叔父さんがプレゼントしてくれたゲームが人生初のゲームでした。この頃からゲームが大好きになりました。</p>
+        </div>
+        <div class="youtube">
+          <iframe
+            src="https://www.youtube.com/embed/g3Xd8O2OyyQ?si=27MsyK62ybTuAkVF"
+            title="小学生の頃にもらったゲームの動画"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
       <!-- /中身 -->
 
       <section class="contact">

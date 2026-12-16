@@ -190,17 +190,38 @@ profile-item 共通
   background-color: #fff;
   padding: 20px 30px;
 }
+#profile .detail .section-title {
+  margin-bottom: 34px;
+  line-height: 1.35;
+}
+#profile .detail .section-title .en,
+#profile .detail .section-title .ja {
+  display: block;
+}
+#profile .detail .section-title .en {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+#profile .detail .section-title .ja {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+}
 .profile-item .text .section-title-l {
   margin-bottom: 20px;
+  line-height: 1.35;
+}
+.profile-item .text .section-title-l .en,
+.profile-item .text .section-title-l .ja {
+  display: block;
 }
 .profile-item .text .section-title-l .en {
-  display: block;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 .profile-item .text .section-title-l .ja {
-  display: block;
   font-size: 12px;
   font-weight: 400;
 }
