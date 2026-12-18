@@ -8,6 +8,8 @@ const messageDisplay = document.getElementById("game-message"); // ゲームメ�
 
 const startButton = document.getElementById("start-button"); // ゲーム開始ボタンを取得します。
 const restartButton = document.getElementById("restart-button"); // ゲーム再開ボタンを取得します。
+const mazeBgm = document.getElementById("maze-bgm"); // 迷路のBGMを取得します。
+mazeBgm.volume = 0.05; // BGMの音量を5%に設定します。
 
 const SIZE = 21; // 迷路のサイズを定義します。奇数である必要があります。
 const CELL_SIZE = 600 / SIZE; // 迷路のセルのサイズを計算します。キャンバスの幅を迷路のサイズで割ることで、各セルの幅と高さを決定します。
@@ -278,6 +280,7 @@ function checkGoal() { // プレイヤーがゴールへ到達したか確認し
 function startGame() { // ゲームの進行とタイマーを開始します。
     if (isPlaying || isCleared) return; // 進行中またはクリア済みなら開始しません。
 
+    mazeBgm.play(); // ゲーム開始時にBGMを再生します。
     isPlaying = true; // ゲームを進行中へ変更します。
 
     messageDisplay.textContent = // 開始時の案内メッセージを設定します。
@@ -292,6 +295,9 @@ function startGame() { // ゲームの進行とタイマーを開始します。
 function clearGame() { // ゴール到達時にゲームをクリアします。
     isPlaying = false; // ゲームの進行を停止します。
     isCleared = true; // ゲームをクリア済みにします。
+
+    mazeBgm.pause(); // ゲームクリア時にBGMを停止します。
+    mazeBgm.currentTime = 0; // 次回再生時に冒頭から再生します。
 
     clearInterval(timerInterval); // 経過時間タイマーを停止します。
 
